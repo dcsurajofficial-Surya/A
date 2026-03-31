@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body { background-color: #f4f7f6; margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; }
+    .quiz-container { background-color: #ffffff; max-width: 800px; margin: auto; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    .header { background-color: #0d47a1; color: white; padding: 20px; text-align: center; border-bottom: 5px solid #1976d2; }
+    .header h1 { margin: 0; font-size: 22px; text-transform: uppercase; }
+    .header p { margin: 5px 0 0; font-size: 14px; font-weight: bold; opacity: 0.9; }
+    
+    .question-card { padding: 25px; border-bottom: 1px solid #e3f2fd; }
+    .q-text { font-size: 18px; font-weight: 700; color: #0d47a1; margin-bottom: 15px; }
+    
+    .options-container { display: flex; flex-direction: column; gap: 10px; }
+    .option { 
+        padding: 12px 15px; border-radius: 6px; border: 1px solid #bbdefb; 
+        cursor: pointer; display: flex; align-items: center; transition: 0.3s; font-size: 15px; background: #f8fbff;
+    }
+    .option:hover { background: #e3f2fd; }
+
+    /* Interactive States */
+    .option.correct { background-color: #c8e6c9 !important; border-color: #2e7d32 !important; color: #1b5e20; font-weight: bold; }
+    .option.wrong { background-color: #ffcdd2 !important; border-color: #c62828 !important; color: #b71c1c; }
+    .disabled { pointer-events: none; }
+
+    .answer-section { display: none; background-color: #f1f8ff; border-left: 5px solid #0d47a1; padding: 15px; border-radius: 4px; margin-top: 15px; animation: fadeIn 0.5s; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    
+    .expl { font-size: 14px; color: #37474f; line-height: 1.6; margin: 0; }
+    .footer { text-align: center; padding: 15px; background: #0d47a1; color: white; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="header">
+        <h1>Conjunction Interactive Quiz</h1>
+        <p>By Suraj Kaushik (MCQ Master) | SCSA - Indian Overseas Bank</p>
+    </div>
+
+    <div class="question-card">
+        <div class="q-text">1. He was ill, ______ he did not go to school.</div>
+        <div class="options-container">
+            <div class="option" onclick="handleSelect(this, false, 1)">(A) but</div>
+            <div class="option" id="q1-ans" onclick="handleSelect(this, true, 1)">(B) so</div>
+            <div class="option" onclick="handleSelect(this, false, 1)">(C) and</div>
+            <div class="option" onclick="handleSelect(this, false, 1)">(D) because</div>
+        </div>
+        <div id="expl1" class="answer-section">
+            <p class="expl"><strong>व्याख्या:</strong> यहाँ 'बीमार होना' कारण है और 'स्कूल न जाना' उसका परिणाम। परिणाम दर्शाने के लिए 'so' का प्रयोग होता है।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="q-text">2. Make haste, ______ you will miss the train.</div>
+        <div class="options-container">
+            <div class="option" onclick="handleSelect(this, false, 2)">(A) and</div>
+            <div class="option" onclick="handleSelect(this, false, 2)">(B) but</div>
+            <div class="option" id="q2-ans" onclick="handleSelect(this, true, 2)">(C) or else</div>
+            <div class="option" onclick="handleSelect(this, false, 2)">(D) although</div>
+        </div>
+        <div id="expl2" class="answer-section">
+            <p class="expl"><strong>व्याख्या:</strong> 'Or else' का प्रयोग चेतावनी (Warning) देने के लिए किया जाता है, जिसका अर्थ है "वरना"।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="q-text">3. Although he is poor, ______ he is honest.</div>
+        <div class="options-container">
+            <div class="option" id="q3-ans" onclick="handleSelect(this, true, 3)">(A) yet</div>
+            <div class="option" onclick="handleSelect(this, false, 3)">(B) and</div>
+            <div class="option" onclick="handleSelect(this, false, 3)">(C) but</div>
+            <div class="option" onclick="handleSelect(this, false, 3)">(D) or</div>
+        </div>
+        <div id="expl3" class="answer-section">
+            <p class="expl"><strong>व्याख्या:</strong> 'Although' के साथ हमेशा 'yet' का को-रिलेटिव पेयर बनता है।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="q-text">4. Hardly had I reached the station ______ the train started.</div>
+        <div class="options-container">
+            <div class="option" onclick="handleSelect(this, false, 4)">(A) then</div>
+            <div class="option" id="q4-ans" onclick="handleSelect(this, true, 4)">(B) when</div>
+            <div class="option" onclick="handleSelect(this, false, 4)">(C) than</div>
+            <div class="option" onclick="handleSelect(this, false, 4)">(D) that</div>
+        </div>
+        <div id="expl4" class="answer-section">
+            <p class="expl"><strong>व्याख्या:</strong> 'Hardly' के साथ हमेशा 'when' का प्रयोग होता है, 'than' का नहीं।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="q-text">5. Ram ______ Shyam are brothers.</div>
+        <div class="options-container">
+            <div class="option" onclick="handleSelect(this, false, 5)">(A) or</div>
+            <div class="option" id="q5-ans" onclick="handleSelect(this, true, 5)">(B) and</div>
+            <div class="option" onclick="handleSelect(this, false, 5)">(C) but</div>
+            <div class="option" onclick="handleSelect(this, false, 5)">(D) yet</div>
+        </div>
+        <div id="expl5" class="answer-section">
+            <p class="expl"><strong>व्याख्या:</strong> दो संज्ञाओं को जोड़ने के लिए सरल संयोजक 'and' का प्रयोग होता है।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="q-text">6. She is not only intelligent ______ hard working.</div>
+        <div class="options-container">
+            <div class="option" onclick="handleSelect(this, false, 6)">(A) but</div>
+            <div class="option" onclick="handleSelect(this, false, 6)">(B) and also</div>
+            <div class="option" id="q6-ans" onclick="handleSelect(this, true, 6)">(C) but also</div>
+            <div class="option" onclick="handleSelect(this, false, 6)">(D) as well as</div>
+        </div>
+        <div id="expl6" class="answer-section">
+            <p class="expl"><strong>व्याख्या:</strong> 'Not only' के साथ 'but also' का जोड़ा (Correlative) उपयोग किया जाता है।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="q-text">7. Work hard ______ you should fail.</div>
+        <div class="options-container">
+            <div class="option" id="q7-ans" onclick="handleSelect(this, true, 7)">(A) lest</div>
+            <div class="option" onclick="handleSelect(this, false, 7)">(B) or</div>
+            <div class="option" onclick="handleSelect(this, false, 7)">(C) because</div>
+            <div class="option" onclick="handleSelect(this, false, 7)">(D) so</div>
+        </div>
+        <div id="expl7" class="answer-section">
+            <p class="expl"><strong>व्याख्या:</strong> 'Lest' का अर्थ है "ऐसा न हो कि"। इसके साथ 'should' का प्रयोग अनिवार्य है।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="q-text">8. No sooner did he see the tiger ______ he ran away.</div>
+        <div class="options-container">
+            <div class="option" onclick="handleSelect(this, false, 8)">(A) when</div>
+            <div class="option" onclick="handleSelect(this, false, 8)">(B) then</div>
+            <div class="option" id="q8-ans" onclick="handleSelect(this, true, 8)">(C) than</div>
+            <div class="option" onclick="handleSelect(this, false, 8)">(D) and</div>
+        </div>
+        <div id="expl8" class="answer-section">
+            <p class="expl"><strong>व्याख्या:</strong> 'No sooner' के साथ हमेशा 'than' का प्रयोग होता है।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="q-text">9. Would you prefer tea ______ coffee?</div>
+        <div class="options-container">
+            <div class="option" onclick="handleSelect(this, false, 9)">(A) and</div>
+            <div class="option" id="q9-ans" onclick="handleSelect(this, true, 9)">(B) or</div>
+            <div class="option" onclick="handleSelect(this, false, 9)">(C) but</div>
+            <div class="option" onclick="handleSelect(this, false, 9)">(D) as</div>
+        </div>
+        <div id="expl9" class="answer-section">
+            <p class="expl"><strong>व्याख्या:</strong> विकल्प (Choice) चुनने के लिए 'or' का उपयोग सही है।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="q-text">10. He is slow ______ he is sure.</div>
+        <div class="options-container">
+            <div class="option" onclick="handleSelect(this, false, 10)">(A) and</div>
+            <div class="option" onclick="handleSelect(this, false, 10)">(B) or</div>
+            <div class="option" id="q10-ans" onclick="handleSelect(this, true, 10)">(C) but</div>
+            <div class="option" onclick="handleSelect(this, false, 10)">(D) for</div>
+        </div>
+        <div id="expl10" class="answer-section">
+            <p class="expl"><strong>व्याख्या:</strong> विरोधाभासी गुणों को जोड़ने के लिए 'but' (लेकिन) का प्रयोग किया जाता है।</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 MCQ Master | Exam-Oriented Practice Material
+    </div>
+</div>
+
+<script>
+    function handleSelect(element, isCorrect, qNum) {
+        let container = element.parentElement;
+        let options = container.getElementsByClassName('option');
+        
+        // क्लिक लॉक करें
+        for (let opt of options) {
+            opt.classList.add('disabled');
+        }
+
+        if (isCorrect) {
+            element.classList.add('correct');
+        } else {
+            element.classList.add('wrong');
+            // गलत क्लिक पर सही वाला हरा करें
+            document.getElementById('q' + qNum + '-ans').classList.add('correct');
+        }
+
+        // व्याख्या (Explanation) को ऑटोमैटिक खोलें
+        document.getElementById('expl' + qNum).style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
